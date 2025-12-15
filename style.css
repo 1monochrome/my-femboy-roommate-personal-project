@@ -1,0 +1,799 @@
+/* Root variables (Global Colors and Fonts) */
+:root {
+  --bg: #fff;
+  --bg-soft: #f9fafc;
+  --accent: #000000; /* Purple/Lavender Accent */
+  --accent-soft: #3f424185;
+  --muted: #64748b;
+  
+  /* ⭐️ NEW: Gradient Colors */
+  --grad-1: #8be6ff;
+  --grad-2: #FFFFFF;
+  --grad-3: #ff9fc4;
+  
+  --card-bg: rgba(255, 255, 255, 0.9); 
+  --card-bg-elevated: rgba(255, 255, 255, 0.95); /* For Scene Cards */
+  --shadow: 0 10px 40px -10px rgba(0,0,0,0.08);
+  --radius: 16px;
+  --transition: 300ms cubic-bezier(.2, .8, .2, 1);
+  
+  /* TYPOGRAPHY SYSTEM */
+  --font-body: 'Nunito', system-ui, sans-serif;
+  --font-heading: 'Lora', serif;
+}
+
+/* ------------------------------------------------ */
+/* ⭐️ CORE BODY & TYPOGRAPHY */
+/* ------------------------------------------------ */
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: #334155;
+  line-height: 1.6;
+  overflow-x: hidden;
+  
+  /* ⭐️ ANIMATED BACKGROUND: Using Custom Properties */
+  background: linear-gradient(135deg, var(--grad-1) 0%, var(--grad-2) 50%, var(--grad-3) 100%);
+  background-size: 400% 400%;
+  animation: gentleGradient 10s ease infinite;
+}
+
+@keyframes gentleGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+html { scroll-behavior: smooth; }
+.container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+h1, h2, h3, .brand, .hero-title, .cat-title {
+  font-family: var(--font-heading);
+  color: #1e293b;
+  font-weight: 500;
+}
+
+h2 { font-size: 2rem; margin-bottom: 0.5em; }
+p.muted { color: var(--muted); font-size: 0.95rem; }
+
+
+/* ------------------------------------------------ */
+/* ⭐️ HEADER & NAVIGATION (بهبودیافته) */
+/* ------------------------------------------------ */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  /* ⭐️ شفافیت کمتر برای حس محکم‌تر */
+  background: rgba(255,255,255,0.85); 
+  border-bottom: 1px solid rgba(255,255,255,0.5);
+  z-index: 100;
+  padding: 14px 0; /* کمی پدینگ بیشتر */
+}
+
+.header-inner {
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+
+.logo {
+  width: 36px; height: 36px;
+  background: var(--accent);
+  border-radius: 10px;
+  color: #fff; font-weight: 700; font-size: 0.75rem;
+  display: flex; justify-content: center; align-items: center;
+  box-shadow: 0 4px 12px rgba(248, 90, 90, 0.4);
+}
+
+.site-title { font-size: 1.1rem; margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+
+.main-nav ul {
+  list-style: none; display: flex; gap: 30px; padding: 0; margin: 0;
+}
+.main-nav a {
+  text-decoration: none; color: #475569;
+  font-weight: 600; font-size: 0.95rem;
+  transition: var(--transition);
+  position: relative;
+}
+/* ⭐️ افکت خط زیرین برای منو */
+.main-nav a:hover { color: var(--accent); }
+.main-nav a::after {
+  content: ''; position: absolute; bottom: -5px; left: 0;
+  width: 0; height: 2px; background: var(--accent);
+  transition: width 0.3s ease;
+}
+.main-nav a:hover::after { width: 100%; }
+
+
+/* ⭐️ THEME TOGGLE BUTTON (بهبودیافته) */
+.theme-toggle {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: none;
+  border-radius: 50%;
+  width: 40px; height: 40px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.theme-toggle:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+
+/* ------------------------------------------------ */
+/* BUTTONS & GENERAL STYLES */
+/* ------------------------------------------------ */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 12px 24px;
+  border-radius: 50px; 
+  font-weight: 700; font-family: var(--font-body);
+  text-decoration: none; cursor: pointer;
+  transition: var(--transition); border: none;
+  font-size: 1rem;
+}
+
+.btn.primary { 
+  background: var(--accent); color: #fff; 
+  box-shadow: 0 4px 14px rgba(111, 84, 214, 0.25);
+}
+.btn.primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(111, 84, 214, 0.35); }
+
+.btn.ghost { 
+  border: 1px solid #cbd5e1; color: var(--muted); background: transparent; 
+}
+.btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+.btn.small { padding: 8px 16px; font-size: 0.85rem; border-radius: 8px; }
+
+.icon-btn {
+  background: none; border: none; font-size: 1.2rem; cursor: pointer;
+  padding: 4px; border-radius: 50%; transition: var(--transition);
+  color: var(--muted);
+}
+.icon-btn:hover { background: rgba(0,0,0,0.05); color: var(--accent); }
+
+/* ⭐️ NEW: Bookmark Saved State */
+.add-bookmark.saved {
+  background: #22c55e; /* Green color for success */
+  color: #fff;
+  pointer-events: none; /* برای جلوگیری از کلیک مجدد در حین انیمیشن */
+  transform: scale(1.05);
+}
+
+
+/* ------------------------------------------------ */
+/* ⭐️ HERO SECTION & ROOM CARD */
+/* ------------------------------------------------ */
+
+.hero { text-align: center; padding: 100px 20px 60px; }
+.hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; text-align: left; }
+.eyebrow { 
+  text-transform: uppercase; letter-spacing: 2px; font-size: 0.75rem; 
+  color: var(--accent); font-weight: 700; margin-bottom: 16px; 
+}
+
+.hero-title { 
+  font-size: clamp(2.5rem, 5vw, 3.5rem); 
+  font-weight: 500; margin: 0 0 20px; line-height: 1.1; 
+}
+.hero-title .accent { color: var(--muted); display: block; font-size: 0.6em; font-style: italic; margin-top: 8px; font-family: var(--font-heading); }
+
+.hero-lead { font-size: 1.1rem; color: #475569; margin-bottom: 32px; max-width: 440px; }
+.hero-cta { display: flex; gap: 16px; }
+
+/* ROOM CARD */
+.room-card { padding: 0; overflow: hidden; border: 1px solid rgba(255,255,255,0.6); }
+.room-media { height: 240px; position: relative; }
+
+/* ⭐️ استایل تصویر Cozy Corner */
+.room-image { 
+  width: 100%; 
+  height: 100%; 
+  background-image: url('images/cozy-corner.jpg'); 
+  background-size: cover; 
+  background-position: center; 
+  filter: saturate(1.1) brightness(0.95); 
+  transition: filter 0.3s ease;
+}
+.room-card:hover .room-image {
+  filter: saturate(1.2) brightness(1); /* کمی روشن‌تر و زنده‌تر هنگام هاور */
+}
+
+.room-card:hover .room-image {
+    filter: brightness(1) saturate(1.2);
+}
+
+.room-meta { padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+.room-actions { display: flex; gap: 8px; }
+
+
+/* GLASS STYLES - ⭐️ بهبودیافته */
+.blur-glass, .glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--radius);
+  /* ⭐️ Shadow/Glow Improvement */
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1), 
+              0 1px 0 0 rgba(255, 255, 255, 0.2) inset; 
+  border: 1px solid rgba(255,255,255,0.4);
+}
+.glass-card:hover { transform: translateY(-4px); box-shadow: 0 15px 30px rgba(0,0,0,0.08); }
+
+
+/* ------------------------------------------------ */
+/* ⭐️ SCENES SLIDER & CARDS (بهبودیافته) */
+/* ------------------------------------------------ */
+
+.slider-wrap { position: relative; margin-top: 40px; }
+.slider {
+  display: flex; gap: 24px;
+  overflow-x: auto; 
+  padding: 20px 4px;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none; 
+}
+.slider::-webkit-scrollbar { display: none; }
+
+/* ⭐️ استایل جدید کارت اسلاید: مجزا از بک‌گراند */
+.slide.card {
+  background: var(--card-bg-elevated); /* پس‌زمینه محکم‌تر */
+  border: 1px solid rgba(255,255,255,0.8);
+  flex: 0 0 280px; 
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.slide.card:hover {
+  transform: translateY(-8px); 
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15), 
+              0 0 0 3px var(--accent-soft); /* نور دور کادر به رنگ Accent */
+}
+
+/* تصویر و Overlay */
+.card-media { 
+  height: 160px; 
+  position: relative; 
+  overflow: hidden; 
+}
+.scene-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+  transition: transform 0.5s ease;
+}
+.card:hover .scene-image {
+  transform: scale(1.08) rotate(1deg); 
+}
+.scene-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(247, 198, 218, 0.4), rgba(159, 232, 255, 0.4));
+  mix-blend-mode: multiply; 
+  pointer-events: none; 
+  transition: opacity 0.3s;
+}
+.card:hover .scene-overlay {
+    opacity: 0.8; 
+}
+/* خوانایی متون کارت */
+.card-body h3 { font-weight: 600; font-size: 1.15rem; color: #1e293b; }
+.card-body { padding: 14px; }
+.card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+.price { font-size: 0.8rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
+
+
+/* SLIDER CONTROLS */
+.slider-btn {
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border: none; border-radius: 50%;
+  width: 44px; height: 44px;
+  font-size: 20px; color: var(--accent);
+  cursor: pointer; z-index: 2;
+  transition: var(--transition);
+  display: flex; align-items: center; justify-content: center;
+}
+.slider-btn:hover { background: var(--accent); color: #fff; }
+.slider-btn.prev { left: -22px; }
+.slider-btn.next { right: -22px; }
+/* ⭐️ NEW: Disabled state for Slider Buttons */
+.slider-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    background: #f1f5f9;
+    color: #cbd5e1;
+    transform: translateY(-50%) scale(0.95);
+}
+
+
+/* ------------------------------------------------ */
+/* ⭐️ NEW: FEATURED STORY CARD (کارت عریض) */
+/* ------------------------------------------------ */
+
+.featured-card-wrap {
+    margin: 80px 0;
+}
+
+.featured-card {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 0;
+    min-height: 300px;
+}
+
+.featured-media {
+    flex: 0 0 45%; /* کمی کوچکتر برای تاکید بر متن */
+    height: 100%;
+}
+
+.featured-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(0.2) brightness(0.9);
+}
+
+.featured-content {
+    flex: 1;
+    padding: 40px;
+}
+
+.featured-content h2 {
+    font-size: 2.2rem;
+    margin-top: 0;
+}
+.featured-content p {
+    max-width: 400px;
+    margin-bottom: 24px;
+}
+
+
+/* ------------------------------------------------ */
+/* ⭐️ NEW: MOMENTS OF QUIET (جزئیات کوچک) */
+/* ------------------------------------------------ */
+
+.moments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.moment-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0;
+}
+
+.moment-image-wrap {
+    height: 180px;
+    overflow: hidden;
+    position: relative;
+}
+
+.moment-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    filter: brightness(1);
+}
+.moment-card:hover .moment-image {
+    transform: scale(1.05);
+    filter: brightness(1.05) saturate(1.1);
+}
+
+.moment-content {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+}
+
+.moment-content h4 {
+    font-size: 1.05rem;
+    font-family: var(--font-heading);
+    color: #1e293b;
+    margin: 0 0 8px;
+    font-weight: 500;
+}
+.soft-theme .moment-content h4 {
+    color: #f1f5f9;
+}
+
+/* ------------------------------------------------ */
+/* ⭐️ NEW: READING CORNER (نقل قول بزرگ) */
+/* ------------------------------------------------ */
+
+.reading-corner {
+    padding: 60px;
+    max-width: 900px;
+    margin: 80px auto;
+}
+
+.reading-quote {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.35;
+    font-style: italic;
+    font-weight: 400;
+    color: #334155;
+    position: relative;
+}
+.soft-theme .reading-quote { color: #e2e8f0; }
+
+.reading-quote::before {
+    content: '“';
+    position: absolute;
+    top: -20px;
+    left: -40px;
+    font-size: 5rem;
+    color: var(--accent-soft);
+    opacity: 0.5;
+    font-family: sans-serif;
+}
+
+.reading-author {
+    display: block;
+    margin-top: 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+/* ------------------------------------------------ */
+/* ⭐️ NEW: DAILY RITUALS (آیین‌های روزانه) */
+/* ------------------------------------------------ */
+
+.rituals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.ritual-card {
+    text-align: center;
+    padding: 30px 20px;
+    transition: var(--transition);
+}
+.ritual-card:hover {
+    box-shadow: 0 10px 40px -10px rgba(0,0,0,0.1);
+    transform: translateY(-5px);
+}
+
+.ritual-icon {
+    font-size: 3rem;
+    margin-bottom: 12px;
+    line-height: 1;
+}
+
+.ritual-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1e293b;
+}
+.soft-theme .ritual-title { color: #f1f5f9; }
+
+/* ------------------------------------------------ */
+/* ⭐️ NEW: SOUNDTRACK (پلیر سبک شیشه ای) */
+/* ------------------------------------------------ */
+
+.soundtrack-section {
+    padding: 60px 0;
+    text-align: center;
+    margin-top: 60px;
+}
+
+.sound-player {
+    max-width: 480px;
+    margin: 40px auto 0;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.album-art {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, var(--accent-soft), var(--muted));
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    color: #fff;
+    font-family: var(--font-heading);
+}
+
+.soft-theme .album-art {
+    background: linear-gradient(135deg, #4f6087, #2c3e50);
+}
+
+.track-info h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+.track-info p {
+    color: var(--accent);
+    margin: 4px 0 20px;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.playback-controls {
+    display: flex;
+    gap: 20px;
+}
+
+.control-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.control-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+.soft-theme .control-btn {
+    background: var(--accent);
+    color: var(--bg-soft);
+}
+
+
+/* ------------------------------------------------ */
+/* CHARACTERS & MODAL */
+/* ------------------------------------------------ */
+
+.categories-grid {
+  margin-top: 40px;
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 24px;
+}
+.category { padding: 32px; text-decoration: none; color: inherit; text-align: center; }
+.cat-icon { font-size: 2.5rem; margin-bottom: 16px; display: inline-block; }
+.cat-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 8px; }
+
+/* MODAL / DIALOG */
+.modal {
+  border: none; padding: 0;
+  max-width: 550px; width: 90%;
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(255, 255, 255, 0.95);
+  color: #334155;
+}
+.modal::backdrop {
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  transition: backdrop-filter 0.3s;
+}
+.modal-content { padding: 32px; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 16px; }
+.modal-header h3 { margin: 0; font-size: 1.5rem; }
+.modal-text { text-align: left; line-height: 1.8; font-size: 1.05rem; }
+.modal-text p { margin-bottom: 16px; }
+
+@keyframes fadeIn { 
+  from { opacity: 0; transform: translateY(20px) scale(0.96); } 
+  to { opacity: 1; transform: translateY(0) scale(1); } 
+}
+
+
+/* ------------------------------------------------ */
+/* ⭐️ FOOTER (بهبودیافته و ساده‌تر) */
+/* ------------------------------------------------ */
+
+.site-footer {
+  padding: 60px 0 40px; 
+  text-align: left; /* تراز به چپ برای طرح جدید */
+  background: transparent;
+  margin-top: 80px; 
+}
+
+.footer-grid {
+    display: grid; 
+    grid-template-columns: 1.5fr 1fr 1fr; /* سه ستون برای سادگی */
+    gap: 40px; 
+    padding-top: 30px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.footer-about { grid-column: 1 / 2; }
+.footer-contact { grid-column: 3 / 4; text-align: right; }
+
+.footer-section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 15px;
+}
+
+.subscribe { 
+  display: flex; gap: 8px; margin-top: 15px; 
+}
+.subscribe input {
+  padding: 10px 15px; border: 1px solid #ddd; 
+  border-radius: 8px; flex-grow: 1; 
+}
+
+
+/* ------------------------------------------------ */
+/* ⭐️ NEW: AUTHOR'S NOTE */
+/* ------------------------------------------------ */
+.author-note {
+    max-width: 700px;
+    margin: 80px auto;
+    padding: 40px;
+    text-align: center;
+}
+
+.author-quote {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    line-height: 1.4;
+    color: #1e293b;
+    margin-bottom: 20px;
+}
+.soft-theme .author-quote {
+    color: #f1f5f9;
+}
+
+.author-signature {
+    display: block;
+    margin-top: 30px;
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 1.1rem;
+}
+
+
+/* ------------------------------------------------ */
+/* ⭐️ ANIMATION UTILITIES (برای Scroll Animation) */
+/* ------------------------------------------------ */
+
+.animate-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animate-scale {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* کلاس اضافه شده توسط JS پس از مشاهده شدن */
+.in-view {
+  opacity: 1;
+  transform: none;
+}
+
+
+/* ------------------------------------------------ */
+/* ⭐️ DARK / SOFT THEME OVERRIDES (بهبودیافته) */
+/* ------------------------------------------------ */
+
+.soft-theme { 
+  --bg: #0f172a; /* Deep Slate Blue */
+  --bg-soft: #1e293b;
+  --accent: #d3bfff; /* Lighter Accent for contrast */
+  --accent-soft: #334155;
+  --muted: #94a3b8;
+  
+  /* ⭐️ Soft Theme Gradient Colors */
+  --grad-1: #19435D;
+  --grad-2: #0f172a;
+  --grad-3: #5D2D49;
+  
+  --card-bg: rgba(30, 41, 59, 0.75);
+  --card-bg-elevated: rgba(30, 41, 59, 0.9);
+  --shadow: 0 10px 40px -10px rgba(0,0,0,0.3);
+}
+
+.soft-theme body { 
+  /* ⭐️ Using Custom Properties */
+  background: linear-gradient(135deg, var(--grad-1) 0%, var(--grad-2) 50%, var(--grad-3) 100%);
+  color: #e2e8f0; 
+}
+.soft-theme h1, .soft-theme h2, .soft-theme h3, .soft-theme h4 { color: #f1f5f9; }
+
+.soft-theme .site-header { 
+  background: rgba(15, 23, 42, 0.85); 
+  border-bottom-color: rgba(255,255,255,0.05); 
+}
+.soft-theme .main-nav a { color: #cbd5e1; }
+.soft-theme .main-nav a:hover { color: var(--accent); }
+
+.soft-theme .theme-toggle {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.soft-theme .hero-lead { color: #cbd5e1; }
+.soft-theme .room-card { border-color: rgba(255,255,255,0.1); }
+.soft-theme .room-image { filter: brightness(0.8) saturate(1); }
+
+/* ⭐️ Dark Mode Glass Styles Improvement */
+.soft-theme .blur-glass, .soft-theme .glass-card {
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3),
+              0 1px 0 0 rgba(255, 255, 255, 0.05) inset;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.soft-theme .slide.card, .soft-theme .moment-card, .soft-theme .featured-card {
+  border-color: rgba(255,255,255,0.15);
+}
+.soft-theme .card-body h3 { color: #f1f5f9; }
+.soft-theme .card:hover {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35), 
+              0 0 0 3px var(--accent-soft); 
+}
+
+.soft-theme .scene-overlay {
+  background: linear-gradient(135deg, rgba(82, 59, 59, 0.4), rgba(25, 34, 49, 0.4));
+  mix-blend-mode: overlay; 
+}
+
+.soft-theme .modal { background: #1e293b; color: #e2e8f0; }
+.soft-theme .modal::backdrop { background: rgba(0, 0, 0, 0.5); }
+.soft-theme .modal-header { border-bottom-color: #334155; }
+.soft-theme .site-footer { border-top-color: #334155; }
+.soft-theme .footer-section-title { color: #f1f5f9; }
+
+
+/* ------------------------------------------------ */
+/* RESPONSIVE */
+/* ------------------------------------------------ */
+
+@media (max-width: 768px) {
+  .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+  .hero-lead { margin: 0 auto 32px; }
+  .hero-cta { justify-content: center; }
+  .slider-btn { width: 36px; height: 36px; font-size: 18px; }
+  .main-nav { display: none; } /* پنهان کردن منو در موبایل */
+  .footer-grid { grid-template-columns: 1fr; text-align: center; }
+  .footer-contact { text-align: center; }
+  .subscribe { max-width: 300px; margin: 15px auto 0; }
+  
+  /* Responsive for new sections */
+  .featured-card { flex-direction: column; }
+  .featured-media { flex: none; width: 100%; height: 200px; }
+  .featured-content { padding: 30px; text-align: center; }
+  .featured-content p { margin-left: auto; margin-right: auto; }
+  .rituals-grid { grid-template-columns: 1fr; }
+  
+  .reading-corner { padding: 40px 20px; }
+  .reading-quote::before { left: -10px; }
+}

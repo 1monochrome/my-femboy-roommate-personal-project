@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Roommate — A Gentle Story Experience</title>
+  <meta name="description" content="An interactive cozy storytelling website with calm pastel visuals and gentle atmosphere.">
+
+  <meta property="og:title" content="Roommate — A Gentle Story Experience" />
+  <meta property="og:description" content="An interactive cozy storytelling website with calm pastel visuals and gentle atmosphere." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yourwebsite.com/" />
+  <meta property="og:image" content="https://yourwebsite.com/images/share-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fdfaff">
+</head>
+<body>
+
+  <header class="site-header blur-glass">
+    <div class="container header-inner compact">
+      <div class="brand">
+        <div class="logo">ROOM</div>
+        <h1 class="site-title">A Gentle Story</h1>
+      </div>
+  
+      <nav class="main-nav">
+        <ul class="menu-list">
+          <li><a href="#story">Story</a></li>
+          <li><a href="#featured">Featured</a></li>
+          <li><a href="#scenes">Scenes</a></li>
+          <li><a href="#moments">Moments</a></li>
+          <li><a href="#rituals">Rituals</a></li>
+          <li><a href="#soundtrack">Sound</a></li>
+          <li><a href="#characters">Characters</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+  
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Toggle Theme"></button>
+      </div>
+    </div>
+  </header>
+  
+
+  <section class="hero" id="story">
+    <div class="container hero-grid">
+      <div class="hero-content animate-up">
+        <p class="eyebrow">CHAPTER 1</p>
+        <h2 class="hero-title">A Quiet Roommate<br><span class="accent">Soft Lights, Gentle Stories</span></h2>
+        <p class="hero-lead">
+          Step into a warm, pastel-lit room where small moments grow into gentle chapters.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn primary" href="#scenes">Continue the Story</a>
+          <a class="btn ghost" href="#characters">Meet the Cast</a>
+        </div>
+      </div>
+
+      <div class="hero-visual animate-scale">
+        <div class="glass-card room-card">
+          <div class="room-media">
+            <div class="room-image"></div>
+          </div>
+
+          <div class="room-meta">
+            <h3>Cozy Corner</h3>
+            <p class="muted">A little space for everyday stories</p>
+            <div class="room-actions">
+              <button class="btn small add-bookmark">Save</button>
+              <button class="icon-btn quick" aria-label="Preview Story">👁</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section id="featured" class="section featured-card-wrap">
+    <div class="container">
+      <div class="glass-card featured-card animate-scale">
+        <div class="featured-media">
+          <img src="images/featured-story.jpg" alt="A quiet evening by a lamp" class="featured-image">
+        </div>
+        <div class="featured-content">
+          <p class="eyebrow">FEATURED</p>
+          <h2>The Unspoken Agreement</h2>
+          <p class="hero-lead">
+            There are stories told not through words, but through the shared silence, the positioning of chairs, and the last moments before the lights go out. This is the heart of our gentle narrative.
+          </p>
+          <a class="btn primary quick" href="#" role="button">Read Deep Dive</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scenes" class="section">
+    <div class="container">
+      <div class="section-header animate-up">
+        <h2>Scenes</h2>
+        <p>Short scenes that build into a calm story — swipe or click to explore.</p>
+      </div>
+
+      <div class="slider-wrap">
+        <button class="slider-btn prev" aria-label="Previous scene">‹</button>
+
+        <div class="slider" id="scene-slider" aria-live="polite">
+          
+          <article class="slide card animate-up">
+            <div class="card-media">
+              <img src="images/scene-1.jpg" alt="Evening Light" class="scene-image">
+              <div class="scene-overlay"></div>
+            </div>
+            <div class="card-body">
+              <h3>Evening Light</h3>
+              <p class="muted">A calm moment by the window</p>
+              <div class="card-footer">
+                <p class="price">Chapter • 3 mins</p>
+                <button class="icon-btn quick" aria-label="Read scene">👁</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="slide card animate-up">
+            <div class="card-media">
+              <img src="images/scene-2.jpg" alt="Shared Dinner" class="scene-image">
+              <div class="scene-overlay"></div>
+            </div>
+            <div class="card-body">
+              <h3>Shared Dinner</h3>
+              <p class="muted">A small, comforting meal</p>
+              <div class="card-footer">
+                <p class="price">Chapter • 4 mins</p>
+                <button class="icon-btn quick" aria-label="Read scene">👁</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="slide card animate-up">
+            <div class="card-media">
+              <img src="images/scene-3.jpg" alt="Late Chats" class="scene-image">
+              <div class="scene-overlay"></div>
+            </div>
+            <div class="card-body">
+              <h3>Late Chats</h3>
+              <p class="muted">Quiet talks and soft laughter</p>
+              <div class="card-footer">
+                <p class="price">Chapter • 5 mins</p>
+                <button class="icon-btn quick" aria-label="Read scene">👁</button>
+              </div>
+            </div>
+          </article>
+          
+          <article class="slide card animate-up">
+            <div class="card-media">
+              <img src="images/scene-4.jpg" alt="Morning Coffee" class="scene-image">
+              <div class="scene-overlay"></div>
+            </div>
+            <div class="card-body">
+              <h3>Morning Coffee</h3>
+              <p class="muted">The smell of fresh brew</p>
+              <div class="card-footer">
+                <p class="price">Chapter • 2 mins</p>
+                <button class="icon-btn quick" aria-label="Read scene">👁</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <button class="slider-btn next" aria-label="Next scene">›</button>
+      </div>
+    </div>
+  </section>
+  
+  <section id="moments" class="section">
+    <div class="container">
+      <div class="section-header animate-up">
+        <h2>Moments of Quiet</h2>
+        <p>A closer look at the small, beautiful details that make this room a home.</p>
+      </div>
+
+      <div class="moments-grid">
+        <div class="glass-card moment-card animate-up">
+          <div class="moment-image-wrap">
+            <img src="images/moment-1-tea.jpg" alt="A steaming cup of tea" class="moment-image">
+          </div>
+          <div class="moment-content">
+            <h4>Chamomile & Honey</h4>
+            <p class="muted">The warmth of a late-night ritual.</p>
+          </div>
+        </div>
+        
+        <div class="glass-card moment-card animate-up" style="transition-delay: 100ms;">
+          <div class="moment-image-wrap">
+            <img src="images/moment-2-plant.jpg" alt="A small potted succulent" class="moment-image">
+          </div>
+          <div class="moment-content">
+            <h4>Silent Company</h4>
+            <p class="muted">A small plant by the window, always listening.</p>
+          </div>
+        </div>
+        
+        <div class="glass-card moment-card animate-up" style="transition-delay: 200ms;">
+          <div class="moment-image-wrap">
+            <img src="images/moment-3-book.jpg" alt="An open book with notes" class="moment-image">
+          </div>
+          <div class="moment-content">
+            <h4>Dog-eared Page</h4>
+            <p class="muted">Lost in the words of a forgotten story.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="section">
+    <div class="container">
+      <div class="glass-card reading-corner animate-up">
+        <blockquote class="reading-quote">
+          "Home wasn't just a place where you slept; it was a quiet, constant presence, a soft filter on the world's harsh edges."
+          <span class="reading-author">— Chapter 2: The Soft Filter</span>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="rituals" class="section">
+    <div class="container">
+      <div class="section-header animate-up">
+        <h2>Daily Rituals</h2>
+        <p>The small, repeated actions that thread the story of the room together.</p>
+      </div>
+
+      <div class="rituals-grid">
+        <div class="glass-card ritual-card animate-up">
+          <div class="ritual-icon">📝</div>
+          <h3 class="ritual-title">Morning Pages</h3>
+          <p class="muted">Documenting thoughts before the day begins.</p>
+        </div>
+        
+        <div class="glass-card ritual-card animate-up" style="transition-delay: 100ms;">
+          <div class="ritual-icon">📻</div>
+          <h3 class="ritual-title">Vintage Playlist</h3>
+          <p class="muted">A familiar song for a quiet afternoon.</p>
+        </div>
+        
+        <div class="glass-card ritual-card animate-up" style="transition-delay: 200ms;">
+          <div class="ritual-icon">💧</div>
+          <h3 class="ritual-title">Plant Care</h3>
+          <p class="muted">Tending to the green life in the corner.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section id="soundtrack" class="soundtrack-section">
+    <div class="container animate-up">
+      <div class="section-header">
+        <h2>The Room's Soundtrack</h2>
+        <p>A background hum of comfort and quiet reflection.</p>
+      </div>
+      
+      <div class="glass-card sound-player animate-scale">
+        <div class="album-art">🎶</div>
+        <div class="track-info">
+          <h3>Quiet Reflection No. 7</h3>
+          <p>Lofi • Cozy • Instrumental</p>
+        </div>
+        <div class="playback-controls">
+          <button class="icon-btn" aria-label="Skip Backward">«</button>
+          <button class="control-btn" aria-label="Play/Pause">▶</button>
+          <button class="icon-btn" aria-label="Skip Forward">»</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="note" class="section">
+    <div class="container author-note animate-up">
+        <p class="author-quote">
+            "The story is not just in the events, but in the soft light that frames them. Thank you for stepping inside."
+        </p>
+        <span class="author-signature">— The meytham</span>
+    </div>
+  </section>
+
+
+  <section id="characters" class="section">
+    <div class="container">
+      <div class="section-header animate-up">
+        <h2>Characters</h2>
+        <p>Meet the people who shape the story of this room.</p>
+      </div>
+
+      <div class="categories-grid">
+        <a class="glass-card category animate-up" href="#">
+          <div class="cat-icon">✨</div>
+          <div class="cat-title">The Roommate</div>
+          <p class="muted">Warm, creative, and a little shy</p>
+        </a>
+
+        <a class="glass-card category animate-up" href="#">
+          <div class="cat-icon">📚</div>
+          <div class="cat-title">The Narrator</div>
+          <p class="muted">Observant, gentle voice</p>
+        </a>
+
+        <a class="glass-card category animate-up" href="#">
+          <div class="cat-icon">☕</div>
+          <div class="cat-title">Evening</div>
+          <p class="muted">Comfort in small rituals</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact" class="site-footer animate-up">
+    <div class="container footer-grid">
+      
+      <div class="footer-about">
+        <div class="brand small">
+          <div class="logo">ROOM</div>
+          <p class="muted">Gentle, cozy stories and scenes</p>
+        </div>
+        <p class="footer-section-title">Stay Updated</p>
+        <p>Subscribe for new chapters and updates.</p>
+        <form class="subscribe" onsubmit="return false;">
+          <input type="email" placeholder="Your email" aria-label="Email">
+          <button class="btn small primary">Subscribe</button>
+        </form>
+      </div>
+
+      <div class="footer-links">
+        <p class="footer-section-title">Explore</p>
+        <ul class="footer-menu">
+            <li><a href="#story">The Story</a></li>
+            <li><a href="#scenes">Scenes</a></li>
+            <li><a href="#characters">Meet the Cast</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <p class="footer-section-title">Contact</p>
+        <p class="muted">hello@room.example</p>
+        <p class="muted">© <span id="year"></span> ROOM — All rights reserved</p>
+        <button class="theme-toggle btn-footer" aria-label="Toggle Theme"></button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="story-modal" class="glass-card modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modal-title">Scene Title</h3>
+            <button id="close-modal" class="btn ghost small" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-text">
+            <p>The gentle hum of the refrigerator was the only sound in the kitchen. Outside, the city lights blurred into soft bokeh circles against the rain-streaked window.</p>
+            <p>"It's quieter than usual tonight," she whispered, placing two mugs on the table. Steam curled up from the tea, carrying the scent of chamomile and honey.</p>
+            <p>This is where the story pauses, waiting for you to turn the page...</p>
+        </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
